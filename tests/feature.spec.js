@@ -1,0 +1,3 @@
+const {test, expect} = require('@playwright/test');
+test('filter SUVs', async ({page}) => { await page.goto('/cars.html'); await page.selectOption('#filter','SUV'); await expect(page.locator('.car')).toHaveCount(2); });
+test('booking total and confirmation', async ({page}) => { await page.goto('/checkout.html?id=2'); await page.fill('#name','Demo User'); await page.fill('#email','demo@example.com'); await page.fill('#days','3'); await expect(page.locator('#total')).toHaveText('Total: $360'); await page.getByRole('button',{name:'Confirm booking'}).click(); await expect(page.locator('#confirmation')).toContainText('Booking confirmed'); });
